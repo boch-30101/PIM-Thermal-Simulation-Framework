@@ -1,0 +1,23 @@
+#Lines starting with # are used for commenting
+#Blank lines are also ignored
+
+#File Format:
+
+#<Layer Number>
+#<Lateral heat flow Y/N?>
+#<Power Dissipation Y/N?>
+#<Specific heat capacity in J/(m^3K)>
+#<Resistivity in (m-K)/W>
+#<Thickness in m>
+#<floorplan file>
+
+# Layer 0: DIEnEMC
+0
+Y
+Y
+1.75e6
+0.01
+0.000164
+./floorplan/GDDR6_Memory.flp
+
+

@@ -1,0 +1,20 @@
+HotSpot 3D Grid mode (w/o secondary heat transfer path)
+Parsing input files...
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+n_layers: 4, DEFAULT_PACK_LAYERS: 2, SEC_PACK_LAYERS: 3
+Creating thermal circuit...
+Simulation complete.
+It takes 38 seconds to complete Write transient temperature.
+End of 3D Grid mode (w/o secondary heat transfer path)

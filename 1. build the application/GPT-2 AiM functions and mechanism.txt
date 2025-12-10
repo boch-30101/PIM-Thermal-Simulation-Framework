@@ -1,0 +1,79 @@
+* GPT-2
+    - Offloaded layers: Fully Connected Layers, GELU
+
+    - Unoffloaded layers: Word(Token) Embedding, Positional Encoding Addition,
+                          Layer Normalization, Multi-Head Self-Attention,
+                          Concatenation, Element-wise Addition(Residual Connection),
+                          Softmax
+
+    - Architecture
+        Final Layer: Softmax (CPU)
+                ↑
+        Final Layer: Fully Connected Layer (Accelerator)
+                ↑
+        Element-wise Addition: Residual Connection (CPU)                      ┐
+                ↑                                                             |
+        Fully Connected Feed Forward Layer #2 (Accelerator)                   |
+                ↑                                                             |
+        GELU (Accelerator)                                                    |
+                ↑                                                             |
+        Fully Connected Feed Forward Layer #1 (Accelerator)                   |
+                ↑                                                             |
+        Layer Normalization (CPU)                                             |
+                ↑                                                             |
+        Element-wise Addition: Residual Connection (CPU)                      | x 12 loops
+                ↑                                                             |
+        Fully Connected Layer: Projection (Accelerator)                       |
+                ↑                                                             |
+        Concatenation: Merge (CPU)                                            |
+                ↑                                                             |
+        Multi-Head Self-Attention: Matmul, Score, Mask, Softmax, Matmul (CPU) |
+                ↑                                                             |
+        Fully Connected Layer: Q, K, V generation (Accelerator)               |
+                ↑                                                             |
+        Layer Normalization (CPU)                                             ┘
+                ↑
+        Positional Encoding Addition (CPU)
+                ↑
+        Word(Token) Embedding (CPU)
+                ↑
+        Input Sequence
+
+    - AiM Functions: Supported DRAM Commands
+        Write Weights:                  WRITE      | DRAM | Single Bank
+        Write Vectors:                  WRGB       | AiM  | Single PERI SRAM
+        Write Bias:                     WRBIAS     | AiM  | Single Bank
+        MAC:                            MACAB      | AiM  | All Banks
+        Activation Function:            AF         | AiM  | All Banks
+        Element-Wise Multiplication:    EWMUL      | AiM  | All Banks
+        Copy Operation:                 RDCP/WRCP  | AiM  | Single Bank
+        Read Result:                    RDMAC/RDAF | AiM  | Single Bank
+
+    - AiM Mechanism
+        Weight #0 | Weight #1     Vector #0     Bias #0                      Result #0
+        ---------------------  x  ---------  +  -------  →  (Activation)  =  ---------
+        Weight #2 | Weight #3     Vector #1     Bias #1                      Result #1
+
+        1. WRITE Weights
+        2. WRGB Vector #0
+        3. WRBIAS Bias #0
+        4. MACAB Weight #0
+        5. RDMAC Result #0
+        6. WRBIAS Bias #1
+        7. MACAB Weight #2
+        8. RDMAC Result #1
+        9. WRGB Vector #1
+        10. WRBIAS Bias #0 with Result #0
+        11. MACAB Weight #1
+        12. RDMAC Result #0
+        13. WRBIAS Bias #1 with Result #1
+        14. MACAB Weight #3
+        15. RDMAC Result #1
+
+    - Tiling
+        Weight: 4 x 1024
+        Bias:   1 x 1024
+
+    - Data Type
+        The supported data type in AiM is only BF16.
+            → Half of Float32 operation counts
